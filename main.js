@@ -118,24 +118,40 @@
   addEventListener('resize', layout);
 
   const ease = (t) => t * t * (3 - 2 * t);
+
+  /* 접속하면 스크롤 없이 자동으로 검정 → 흰색, 크게 → 작게 */
+  let auto = reduced ? 1 : 0;
+  if (!reduced) {
+    const DELAY = 1100, DUR = 2400;
+    const t0 = performance.now();
+    const run = (now) => {
+      auto = clamp((now - t0 - DELAY) / DUR);
+      updateHero();
+      if (auto < 1) requestAnimationFrame(run);
+    };
+    requestAnimationFrame(run);
+  }
+
   function updateHero() {
     const r = hero.getBoundingClientRect();
     const total = hero.offsetHeight - innerHeight;
     const p = clamp(-r.top / total);
+    const a = ease(auto);
 
-    const c = Math.round(lerp(14, 255, ease(clamp(p / 0.45))));
+    const bgT = Math.max(ease(clamp(p / 0.45)), a);
+    const c = Math.round(lerp(14, 255, bgT));
     pin.style.background = `rgb(${c},${c},${c})`;
 
-    const e = ease(clamp(p / 0.5));
+    const e = Math.max(ease(clamp(p / 0.5)), a);
     const scale = lerp(1.0, 0.86, e);
     const lift = lerp(0, -6, e) - clamp((p - 0.65) / 0.35) * 40;
     stage.style.transform = `translateY(${lift}vh) scale(${scale})`;
     veil.style.opacity = clamp((p - 0.78) / 0.22);
 
-    const lab = clamp((p - 0.22) / 0.25);
+    const lab = Math.max(clamp((p - 0.22) / 0.25), clamp((a - 0.45) / 0.55));
     hl.style.opacity = lab; hrEl.style.opacity = lab; heroBl.style.opacity = lab * 0.8; heroBr.style.opacity = lab;
-    heroTag.style.opacity = clamp(0.8 - p * 3);
-    hint.style.opacity = clamp(0.6 - p * 5);
+    heroTag.style.opacity = clamp(0.8 - Math.max(p * 3, a));
+    hint.style.opacity = clamp(0.6 - Math.max(p * 5, a * 1.5));
   }
 
   /* ---------- 6. 연락처 상자 ---------- */

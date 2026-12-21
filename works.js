@@ -2,67 +2,29 @@
   ★ 작업물은 이 파일만 수정하면 됩니다. ★
 
   각 작업물은 { ... } 하나입니다. 복사해서 추가하고, 필요 없으면 지우세요.
+  지금 들어 있는 이미지(images/ 폴더)는 모양을 보여주는 샘플입니다. 내 작업물로 바꿔 넣으세요.
 
   category : 분류 이름 (같은 이름끼리 자동으로 필터 버튼이 만들어집니다)
   title    : 작업물 제목
   desc     : 설명 (줄바꿈 가능)
-  thumb    : 목록에 보일 대표 이미지 경로  예) "images/banner1.jpg"
-             (비워두거나 줄을 지우면 회색 임시 칸이 나옵니다)
+  thumb    : 대표 이미지 경로  예) "images/banner1.jpg"  (가로 16:10 비율 추천)
   images   : 클릭했을 때 보일 이미지들  예) ["images/a.jpg", "images/b.jpg"]
              (상세페이지처럼 긴 이미지도 그대로 세로로 쭉 보입니다)
   video    : 유튜브 링크 또는 .mp4 파일 경로 (영상 작업물일 때)
-  hue      : 임시 칸 색상 (0~360, 선택)
+  hue      : thumb 가 없을 때 나오는 임시 칸 색상 (0~360, 선택)
 */
 
 const WORKS = [
-  {
-    category: "영상",
-    title: "샘플 영상 작업",
-    desc: "어떤 영상인지, 어떤 도구로 만들었는지 적어주세요.",
-    video: "",            // 예) "https://www.youtube.com/watch?v=XXXXXXXXXXX"
-    thumb: "",
-    hue: 210
-  },
-  {
-    category: "상세페이지",
-    title: "샘플 상세페이지",
-    desc: "제품 상세페이지 작업. 기획 의도와 담당한 부분을 적어주세요.",
-    thumb: "",
-    images: [],
-    hue: 30
-  },
-  {
-    category: "배너",
-    title: "샘플 배너",
-    desc: "프로모션 배너 작업.",
-    thumb: "",
-    images: [],
-    hue: 340
-  },
-  {
-    category: "3D 모델링",
-    title: "샘플 3D 모델링 · 출력",
-    desc: "모델링부터 출력, 후가공까지의 과정을 사진으로 보여주면 좋아요.",
-    thumb: "",
-    images: [],
-    hue: 150
-  },
-  {
-    category: "제품 디자인",
-    title: "샘플 제품 디자인",
-    desc: "출력해서 완성한 제품 디자인.",
-    thumb: "",
-    images: [],
-    hue: 270
-  },
-  {
-    category: "포스터",
-    title: "샘플 포스터",
-    desc: "만들고 싶어서 만든 포스터.",
-    thumb: "",
-    images: [],
-    hue: 0
-  }
+  { category: "영상",        title: "브랜드 영상 샘플",     desc: "브랜드 소개 영상. 기획 의도, 사용한 도구, 담당한 부분을 적어주세요.", thumb: "images/v1.jpg", images: ["images/v1.jpg"], video: "" },
+  { category: "상세페이지",  title: "스프레이 상세페이지",  desc: "제품 상세페이지 작업. 스토리와 구성의 의도를 적어주세요.",           thumb: "images/d1.jpg", images: ["images/d1.jpg"] },
+  { category: "배너",        title: "겨울 세일 배너",       desc: "프로모션 배너 작업.",                                                  thumb: "images/b1.jpg", images: ["images/b1.jpg"] },
+  { category: "3D 모델링",   title: "블록 모델링",          desc: "모델링부터 출력, 후가공까지의 과정을 사진으로 보여주면 좋아요.",       thumb: "images/m1.jpg", images: ["images/m1.jpg"] },
+  { category: "포스터",      title: "전시 포스터",          desc: "만들고 싶어서 만든 포스터.",                                           thumb: "images/s1.jpg", images: ["images/s1.jpg"] },
+  { category: "제품 디자인", title: "주문제작 키링",        desc: "모델링 후 출력해서 완성한 제품 디자인.",                               thumb: "images/p1.jpg", images: ["images/p1.jpg"] },
+  { category: "영상",        title: "제품 소개 릴스",       desc: "짧은 세로형 제품 소개 영상.",                                          thumb: "images/v2.jpg", images: ["images/v2.jpg"], video: "" },
+  { category: "배너",        title: "신상품 배너",          desc: "시즌 신상품 안내 배너.",                                               thumb: "images/b2.jpg", images: ["images/b2.jpg"] },
+  { category: "상세페이지",  title: "풋밤 상세페이지",      desc: "제품 상세페이지 작업.",                                                thumb: "images/d2.jpg", images: ["images/d2.jpg"] },
+  { category: "포스터",      title: "공연 포스터",          desc: "공연 안내 포스터.",                                                    thumb: "images/s2.jpg", images: ["images/s2.jpg"] }
 ];
 
 /* ------------------------------------------------------------------

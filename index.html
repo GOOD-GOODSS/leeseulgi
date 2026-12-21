@@ -27,15 +27,17 @@
   </header>
 
   <main>
-    <!-- 1. 히어로 : 3D로 쌓인 작업물 -->
+    <!-- 1. 히어로 : 촘촘히 쌓인 작업물, 마우스를 올리면 펼쳐짐 -->
     <section class="hero" id="home">
       <div class="hero-pin" id="heroPin">
-        <div class="stack" id="stack"></div>
-        <div class="hero-copy" id="heroCopy">
-          <p class="mono tag-light">[ Portfolio ]</p>
-          <h1>내가 만들고 싶은<br>것들의 공간.</h1>
-          <p class="mono hero-sub">영상 · 상세페이지 · 배너 · 3D · 포스터</p>
-        </div>
+        <div class="stage" id="stage"><div class="stack" id="stack"></div></div>
+        <div class="veil" id="veil"></div>
+
+        <p class="mono hero-tag" id="heroTag">[ Portfolio ] — YOUR NAME</p>
+        <div class="hl mono" id="hl"><span id="hlCat">Selected</span><strong id="hlTitle">Works</strong></div>
+        <div class="hr mono" id="hr">10 projects</div>
+        <p class="mono hero-bl" id="heroBl">Filed by type.<br>Sorted by quality.</p>
+        <a class="mono hero-br" id="heroBr" href="#works">↳ View all works</a>
         <p class="mono scroll-hint" id="scrollHint">Scroll ↓</p>
       </div>
     </section>

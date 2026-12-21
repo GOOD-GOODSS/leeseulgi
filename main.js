@@ -21,52 +21,121 @@
   };
   tick(); setInterval(tick, 1000);
 
-  /* ---------- 1. 히어로 3D 스택 ---------- */
+  /* ---------- 1. 히어로 : 쌓인 카드 + 마우스 오버 펼침 ---------- */
   const hero = $('.hero');
   const pin = $('#heroPin');
+  const stage = $('#stage');
   const stack = $('#stack');
-  const heroCopy = $('#heroCopy');
-  const hint = $('#scrollHint');
+  const veil = $('#veil');
+  const hl = $('#hl'), hlCat = $('#hlCat'), hlTitle = $('#hlTitle'), hrEl = $('#hr');
+  const heroTag = $('#heroTag'), heroBl = $('#heroBl'), heroBr = $('#heroBr'), hint = $('#scrollHint');
 
-  const slabsData = [];
-  while (slabsData.length < 9) slabsData.push(...WORKS);
-  slabsData.length = 9;
+  const list = [];
+  while (list.length < 10) list.push(...WORKS);
+  list.length = Math.max(10, Math.min(WORKS.length, 14));
+  const N = list.length;
+  const defaultRight = `${N} projects`;
+  hrEl.textContent = defaultRight;
 
-  const slabs = slabsData.map((w, i) => {
+  const slabs = list.map((w, i) => {
     const el = document.createElement('div');
     el.className = 'slab';
-    el.innerHTML = `<div class="bar mono"><span>${esc(w.title)}</span><span>${pad(i + 1)}</span></div>${shotHtml(w)}`;
+    el.dataset.i = i;
+    el.innerHTML = `<div class="page"><div class="bar"><b>${esc(w.title)}</b><span>${esc(w.category)} · ${pad(i + 1)}</span></div>${shotHtml(w)}</div>`;
+    el.addEventListener('click', () => openModal(w));
     stack.appendChild(el);
     return el;
   });
 
-  const GAP = 300;
-  const TRAVEL = (slabs.length + 1) * GAP;
+  let active = -1;
+  let ready = false;
+  const DZ = 55;
 
+  function layout() {
+    const vh = pin.clientHeight;
+    const H = slabs[0].offsetHeight;
+    const step = clamp(vh * 0.066, 32, 56);
+    const frontTop = vh * 0.64;
+    slabs.forEach((el, i) => {
+      let y = frontTop - i * step, z = -i * DZ, rx = 6, o = 1;
+      if (!ready) { y += 220; o = 0; }
+      else if (active >= 0) {
+        if (i === active) { y = (vh - H) / 2 + 12; z = 90; rx = 0; }
+        else if (i < active) { y += H * 0.3; }
+        else { y -= H * 0.08; }
+      }
+      el.style.transitionDelay = ready ? '0ms' : `${i * 55}ms`;
+      el.style.opacity = o;
+      el.style.zIndex = i === active ? 100 : N - i;
+      el.style.transform = `translate3d(-50%, ${y}px, ${z}px) rotateX(${rx}deg)`;
+    });
+  }
+
+  function setActive(i) {
+    if (i === active) return;
+    active = i;
+    if (i >= 0) {
+      hlCat.textContent = list[i].category;
+      hlTitle.textContent = list[i].title;
+      hrEl.textContent = `${pad(i + 1)} / ${N}`;
+    } else {
+      hlCat.textContent = 'Selected';
+      hlTitle.textContent = 'Works';
+      hrEl.textContent = defaultRight;
+    }
+    layout();
+  }
+
+  /* 펼치기 전(접힌 상태)의 카드 위치로 어떤 카드인지 판단 → 펼쳐져도 흔들리지 않음 */
+  let rafMove = 0, mx = 0, my = 0, tops = [], bounds = [0, 0];
+  function measure() {
+    tops = slabs.map((s) => s.getBoundingClientRect().top);
+    const r0 = slabs[0].getBoundingClientRect();
+    bounds = [r0.left, r0.right];
+  }
+  function hoverCheck() {
+    rafMove = 0;
+    if (active < 0) measure();
+    if (mx < bounds[0] || mx > bounds[1] || my < tops[N - 1] - 24) return setActive(-1);
+    let j = N - 1;
+    for (let i = 0; i < N; i++) {
+      const next = i > 0 ? tops[i - 1] : Infinity;
+      if (my >= tops[i] && my < next) { j = i; break; }
+    }
+    setActive(j);
+  }
+  if (matchMedia('(hover: hover)').matches && !reduced) {
+    pin.addEventListener('pointermove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      if (!rafMove) rafMove = requestAnimationFrame(hoverCheck);
+    });
+    pin.addEventListener('pointerleave', () => setActive(-1));
+    addEventListener('scroll', () => { if (active >= 0) setActive(-1); }, { passive: true });
+  }
+
+  layout();
+  requestAnimationFrame(() => requestAnimationFrame(() => { ready = true; layout(); }));
+  addEventListener('resize', layout);
+
+  const ease = (t) => t * t * (3 - 2 * t);
   function updateHero() {
     const r = hero.getBoundingClientRect();
     const total = hero.offsetHeight - innerHeight;
     const p = clamp(-r.top / total);
-    const ease = reduced ? 0 : p;
 
-    slabs.forEach((el, i) => {
-      const z = -i * GAP + ease * TRAVEL + 80;
-      let o = 1;
-      if (z > 420) o = clamp(1 - (z - 420) / 260);
-      if (z < -1500) o = clamp(1 - (-1500 - z) / 900);
-      el.style.opacity = o;
-      el.style.visibility = o <= 0.01 ? 'hidden' : 'visible';
-      el.style.transform = `translate3d(-50%, -50%, ${z}px)`;
-    });
-
-    /* 배경 어두움 → 흰색 */
-    const t = clamp((p - 0.72) / 0.26);
-    const c = Math.round(lerp(14, 255, t));
+    const c = Math.round(lerp(14, 255, ease(clamp(p / 0.45))));
     pin.style.background = `rgb(${c},${c},${c})`;
 
-    heroCopy.style.opacity = clamp(1 - p * 5);
-    heroCopy.style.transform = `translateY(${p * -60}px)`;
-    hint.style.opacity = clamp(0.6 - p * 4);
+    const e = ease(clamp(p / 0.5));
+    const scale = lerp(1.0, 0.86, e);
+    const lift = lerp(0, -6, e) - clamp((p - 0.65) / 0.35) * 40;
+    stage.style.transform = `translateY(${lift}vh) scale(${scale})`;
+    veil.style.opacity = clamp((p - 0.78) / 0.22);
+
+    const lab = clamp((p - 0.22) / 0.25);
+    hl.style.opacity = lab; hrEl.style.opacity = lab; heroBl.style.opacity = lab * 0.8; heroBr.style.opacity = lab;
+    heroTag.style.opacity = clamp(0.8 - p * 3);
+    hint.style.opacity = clamp(0.6 - p * 5);
   }
 
   /* ---------- 6. 연락처 상자 ---------- */
@@ -141,7 +210,7 @@
       card.innerHTML = `
         <h3>${esc(w.title)}</h3>
         <span class="idx mono">${pad(i + 1)}</span>
-        <div class="shot">${shotHtml(w)}</div>
+        <div class="shot">${shotHtml(w)}<span class="view mono">자세히 보기 ↗</span></div>
         <p class="cap mono"><b>${esc(w.category)}</b>${esc((w.desc || '').slice(0, 70))}</p>`;
       card.onclick = () => openModal(w);
       grid.appendChild(card);

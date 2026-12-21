@@ -6,6 +6,23 @@
   const pad = (n) => String(n).padStart(2, '0');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- 부드러운 스크롤 (관성) ---------- */
+  let lenis = null;
+  if (window.Lenis && !reduced) {
+    lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1.15, smoothWheel: true });
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        const target = id.length > 1 ? document.querySelector(id) : null;
+        if (!target) return;
+        e.preventDefault();
+        lenis.scrollTo(target, { duration: 1.5 });
+      });
+    });
+  }
+
   /* ---------- 공통 조각 ---------- */
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const phHtml = (w) => `<div class="ph" style="--h:${w.hue ?? 220}"><span>${esc(w.category)}</span></div>`;
@@ -297,9 +314,11 @@
     $('#modalDesc').textContent = w.desc || '';
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
   }
   function closeModal() {
     modal.hidden = true; media.innerHTML = ''; document.body.style.overflow = '';
+    if (lenis) lenis.start();
   }
   modal.addEventListener('click', (e) => { if (e.target.hasAttribute('data-close')) closeModal(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });

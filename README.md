@@ -10,6 +10,7 @@
 | `index.html` | 페이지 뼈대 (이름·소개·연락처 문구는 여기서 수정) |
 | `style.css` | 디자인 (색·글자 크기 등) |
 | `main.js` | 스크롤·마우스 효과 (보통 수정 불필요) |
+| `lenis.min.js` | 부드러운 스크롤 라이브러리 (Lenis, MIT 라이선스). 지우지 마세요 |
 | `works.js` | **작업물 목록, 컬러 카드 문구, 마우스 단어 — 가장 자주 수정하는 파일** |
 | `images/` | 작업물 이미지를 넣는 폴더 (직접 만들어주세요) |
 
@@ -18,7 +19,7 @@
 1. GitHub에서 새 저장소(Repository)를 만듭니다.
    - 이름을 `아이디.github.io` 로 하면 주소가 `https://아이디.github.io` 가 됩니다.
    - 다른 이름(예: `portfolio`)이면 `https://아이디.github.io/portfolio` 가 됩니다.
-2. 저장소에서 **Add file → Upload files** 를 눌러 이 폴더의 파일들(`index.html`, `style.css`, `main.js`, `works.js`, `README.md`)과 `images` 폴더를 올리고 **Commit** 합니다.
+2. 저장소에서 **Add file → Upload files** 를 눌러 이 폴더의 파일들(`index.html`, `style.css`, `main.js`, `lenis.min.js`, `works.js`, `README.md`)과 `images` 폴더를 올리고 **Commit** 합니다.
 3. **Settings → Pages** 로 이동합니다.
 4. **Source** 를 `Deploy from a branch`, 브랜치를 `main`, 폴더를 `/ (root)` 로 선택하고 **Save** 합니다.
 5. 1~2분 뒤 위 주소로 접속하면 사이트가 열립니다.
@@ -51,3 +52,9 @@
 - 썸네일은 가로:세로 4:3 비율이 가장 깔끔하게 보입니다.
 - 이미지는 한 장당 1MB 안팎으로 줄여서 올리면 로딩이 빠릅니다.
 - GitHub 파일 한 개는 100MB를 넘길 수 없습니다.
+
+## 스크롤 느낌 조절
+
+`main.js` 맨 위의 `new Lenis({ lerp: 0.1, wheelMultiplier: 1.15 })` 에서 바꿉니다.
+- `lerp` 가 작을수록 더 부드럽고 길게 미끄러지고(예: 0.06), 클수록 빠릿합니다(예: 0.2).
+- `wheelMultiplier` 는 휠 한 칸에 이동하는 거리입니다.

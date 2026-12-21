@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YOUR NAME — Portfolio</title>
+  <meta name="description" content="영상, 상세페이지, 배너, 3D 모델링, 제품 디자인, 포스터. 만들고 싶은 것을 만드는 나만의 공간.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 상단 메뉴 -->
+  <header class="nav">
+    <a class="nav-logo" href="#home">YOUR NAME</a>
+    <div class="nav-clock mono" id="clock">SEOUL, KR</div>
+    <nav class="nav-links mono">
+      <a href="#about">Overview</a>
+      <a href="#works">Works</a>
+      <a href="#what">What</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta mono" href="#contact">↳ Get in touch</a>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 : 3D로 쌓인 작업물 -->
+    <section class="hero" id="home">
+      <div class="hero-pin" id="heroPin">
+        <div class="stack" id="stack"></div>
+        <div class="hero-copy" id="heroCopy">
+          <p class="mono tag-light">[ Portfolio ]</p>
+          <h1>내가 만들고 싶은<br>것들의 공간.</h1>
+          <p class="mono hero-sub">영상 · 상세페이지 · 배너 · 3D · 포스터</p>
+        </div>
+        <p class="mono scroll-hint" id="scrollHint">Scroll ↓</p>
+      </div>
+    </section>
+
+    <!-- 2. 소개 -->
+    <section class="intro wrap" id="about">
+      <h2 class="big reveal">만들고 싶은 걸<br>직접 만드는 사람.</h2>
+      <div class="intro-text reveal">
+        <p>안녕하세요. 여기에 간단한 자기소개를 적어주세요. 어떤 작업을 좋아하는지, 어떤 방식으로 만드는지 두세 줄이면 충분합니다.</p>
+        <p>영상부터 상세페이지, 배너, 3D 모델링과 출력, 제품 디자인, 포스터까지 — 시키는 것보다 만들고 싶은 것을 만들면서 배운 작업물을 모아둡니다.</p>
+        <p class="mono small">작업 도구, 경력, 하고 싶은 말 등 자유롭게 바꿔 쓰세요.</p>
+      </div>
+    </section>
+
+    <!-- 3. 작업물 -->
+    <section class="works wrap" id="works">
+      <div class="works-head">
+        <h2 class="mid reveal">Selected Works</h2>
+        <div class="filters mono" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- 4. 컬러 카드 띠 -->
+    <section class="what" id="what">
+      <div class="wrap what-head">
+        <p class="mono tag-dark">[ What I make ]</p>
+        <h2 class="mid reveal">만드는 것들</h2>
+      </div>
+      <div class="belt" id="belt"><div class="belt-track" id="beltTrack"></div></div>
+    </section>
+
+    <!-- 5. 마우스를 따라 나오는 단어 -->
+    <section class="statement" id="statement">
+      <p class="mono tag-dark">[ Made by hand ]</p>
+      <p class="statement-text">기획부터 제작, 출력까지<br>하나씩 직접 만들어 갑니다.</p>
+      <p class="mono hint" id="trailHint">마우스를 움직여 보세요</p>
+      <div class="trail-layer" id="trailLayer"></div>
+    </section>
+
+    <!-- 6. 연락처 : 점점 커지는 상자 -->
+    <section class="contact" id="contact">
+      <div class="contact-pin" id="contactPin">
+        <p class="mono contact-pre" id="contactPre">Time to build something brilliant</p>
+        <div class="box" id="box">
+          <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="dot d4"></span>
+          <div class="box-inner" id="boxInner">
+            <h2>같이 만들어 볼<br>아이디어 있나요?</h2>
+            <a class="mail" href="mailto:your@email.com">your@email.com ↗</a>
+            <p class="mono links">
+              <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://blog.naver.com/" target="_blank" rel="noopener">Blog</a>
+              <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>© <span id="year"></span> YOUR NAME</span>
+    <span>Made with care · All rights reserved</span>
+  </footer>
+
+  <!-- 작업물 상세 -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-bg" data-close></div>
+    <article class="modal-box" role="dialog" aria-modal="true">
+      <button class="modal-x" data-close aria-label="닫기">×</button>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-text">
+        <p class="mono tag-dark" id="modalTag"></p>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+      </div>
+    </article>
+  </div>
+
+  <script src="works.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

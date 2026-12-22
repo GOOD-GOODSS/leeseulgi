@@ -10,7 +10,49 @@
   let lenis = null;
   if (window.Lenis && !reduced) {
     lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1.15, smoothWheel: true });
-    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    /* 강약 조절 : 내용이 화면 가운데 있을 땐 천천히(약), 내용 사이를 지날 땐 빠르게(강)
+       숫자만 바꾸면 느낌이 달라집니다. wheel = 휠 한 칸 이동량, lerp = 작을수록 길게 미끄러짐 */
+    const PACE = {
+      fast: { wheel: 1.9, lerp: 0.15 },
+      slow: { wheel: 0.62, lerp: 0.055 },
+      radius: 0.62            /* 화면 높이 대비, 내용 중심에서 이 거리 안이면 느려지기 시작 */
+    };
+    /* [요소, 최대 느림 정도(0~1)] — 긴 작업물 목록은 중간 정도만 느리게 */
+    const HOLDS = [['.intro-text', 1], ['.works-head', 1], ['.grid', 0.55], ['.what-head', 1], ['.belt', 0.8], ['.statement-text', 1]];
+    let slowness = 0.2, curWheel = PACE.fast.wheel, curLerp = PACE.fast.lerp;
+
+    function targetSlowness() {
+      const vh = innerHeight, vc = vh / 2;
+      let s = 0.15;                                   /* 기본: 조금 빠른 쪽 */
+      HOLDS.forEach(([sel, cap]) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        /* 큰 요소는 '화면 가운데에 걸쳐 있으면' 중심에 있는 것으로 침 */
+        const dist = (r.top <= vc && r.bottom >= vc) ? 0 : Math.min(Math.abs(r.top - vc), Math.abs(r.bottom - vc));
+        const w = clamp(1 - dist / (vh * PACE.radius));
+        s = Math.max(s, cap * w * w * (3 - 2 * w));
+      });
+      /* 연락처 상자가 커지는 구간은 천천히 */
+      const cr = contactEl.getBoundingClientRect();
+      if (cr.top < vh * 0.6 && cr.bottom > vh) s = Math.max(s, 0.95);
+      /* 맨 위 히어로 구간은 빠르게 */
+      const hr = document.querySelector('.hero').getBoundingClientRect();
+      if (hr.bottom > vh * 0.4 && hr.top < 0) s = Math.min(s, 0.1);
+      return s;
+    }
+    const contactEl = document.querySelector('#contact');
+
+    function updatePace() {
+      slowness += (targetSlowness() - slowness) * 0.1;      /* 속도 변화도 부드럽게 */
+      const wheel = lerp(PACE.fast.wheel, PACE.slow.wheel, slowness);
+      const lp = lerp(PACE.fast.lerp, PACE.slow.lerp, slowness);
+      curWheel += (wheel - curWheel) * 0.2; curLerp += (lp - curLerp) * 0.2;
+      lenis.options.lerp = curLerp;
+      lenis.virtualScroll.options.wheelMultiplier = curWheel;
+    }
+
+    const raf = (t) => { updatePace(); lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
     document.querySelectorAll('a[href^="#"]').forEach((a) => {
       a.addEventListener('click', (e) => {
